@@ -1,6 +1,6 @@
 {
-  "whatsapp_numero_oficial": null,
+  "whatsapp_numero_oficial": "525655081579",
   "supabase_url": null,
   "supabase_anon_key": null,
-  "nota": "Configurar integración segura con políticas RLS; nunca publicar credenciales privadas. El calendario solo refleja reservas confirmadas y con anticipo aprobado."
+  "nota": "WhatsApp comercial configurado en site.js. Para el backend, usar RLS y nunca publicar credenciales privadas. El calendario solo refleja reservas confirmadas con anticipo aprobado."
 }
