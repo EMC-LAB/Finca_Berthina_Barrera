@@ -137,3 +137,57 @@ button,.btn,input,select,textarea,label,
   .mega-tile strong{font-size:1.06rem}
   .model-top-label{font-size:.78rem}
 }
+
+
+/* Finca Berthina 2026: reusable seasonal layer; activated by site.js December 1–January 6.
+   Original brand, approved logo, photographs, menu, dark/light toggles and 3D remain untouched. */
+.season-ribbon{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:14px;row-gap:3px;
+  background:linear-gradient(115deg,#294737,#5e3032 54%,#284536);
+  border-bottom:1px solid #d5b776;color:#fff6e9;
+  text-align:center;font:500 .78rem/1.5 'DM Sans',Arial,sans-serif;
+  letter-spacing:.025em;padding:9px 18px;
+}
+.season-ribbon strong{color:#ffdf9a;font-weight:700}
+.season-ribbon>a{color:#fff4d7;border-bottom:1px solid #e6bf7c;font-weight:700;white-space:nowrap}
+.season-ribbon>a:hover{color:#fff}
+.season-ribbon>span[aria-hidden]{color:#e5c178;font-size:1.2rem}
+body.season-christmas .site-header{border-bottom:2px solid #c09b62}
+body.season-christmas .brand-trigger>img{
+  box-shadow:0 0 0 3px #d0a45842,0 0 25px #f2d0966b;
+}
+body.season-christmas .hero .eyebrow:after{content:'✦';color:#f7cf84;margin-left:8px;font-size:.9rem}
+body.season-christmas .mega-menu{border-bottom-color:#d5af71}
+body.season-christmas .mega-tile:hover{box-shadow:inset 0 0 0 1px #d4aa647a}
+.holiday-feature{display:none}
+body.season-christmas .holiday-feature{
+  display:block;position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(125deg,#173e32 0%,#234d3d 42%,#692d35 100%);
+  color:#fff8e9;border-top:1px solid #d9b878;border-bottom:2px solid #d9b878;
+}
+.holiday-feature:before{
+  content:'✦  ✧  ✦';position:absolute;right:4%;top:4%;
+  font-family:Georgia,serif;font-size:clamp(2rem,5vw,4rem);letter-spacing:.4em;
+  color:#e8c58a38;pointer-events:none;z-index:-1
+}
+.holiday-feature .container{padding:46px 0 50px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.holiday-copy{max-width:780px}
+.holiday-feature .eyebrow{color:#f1d298}
+.holiday-feature h2{font-size:clamp(1.9rem,4vw,3.6rem);color:#fff3d7;line-height:1.15;margin:9px 0 13px}
+.holiday-feature p{font-size:1.04rem;color:#f4e6d8;max-width:670px;margin:0}
+.holiday-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.holiday-feature .btn-outline{color:#fff3df;border-color:#e6be73}
+.holiday-feature .btn-outline:hover{background:#ffffff18}
+body.season-christmas .section-cta{background:linear-gradient(105deg,#1e3f32,#45302b)}
+@media(max-width:900px){
+ .holiday-feature .container{display:block}
+ .holiday-actions{margin-top:21px;justify-content:flex-start}
+}
+@media(max-width:560px){
+ .season-ribbon{font-size:.66rem;padding:7px 12px}
+ .season-ribbon>span[aria-hidden]{display:none}
+ .holiday-feature .container{padding:30px 0 35px}
+ .holiday-feature h2{font-size:clamp(1.8rem,7vw,2.5rem)}
+ .holiday-feature .btn{width:100%}
+ .holiday-actions{display:grid;grid-template-columns:1fr}
+}
