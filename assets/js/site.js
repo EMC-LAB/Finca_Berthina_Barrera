@@ -3,6 +3,22 @@
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
 const root=document.body.dataset.root||'.';
 const theme=$('#themeToggle'),music=$('#musicToggle');
+// Seasonal presentation is automatic and reversible: Dec 1–Jan 6 (Mexico City time).
+// It does not imply dates are free or that a discount has been approved.
+const seasonParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',month:'numeric',day:'numeric'}).formatToParts(new Date());
+const seasonMonth=Number(seasonParts.find(x=>x.type==='month')?.value||0);
+const seasonDay=Number(seasonParts.find(x=>x.type==='day')?.value||0);
+const christmasSeason=seasonMonth===12||(seasonMonth===1&&seasonDay<=6);
+if(christmasSeason){
+ document.body.classList.add('season-christmas');
+ const header=document.querySelector('.site-header');
+ if(header){
+  const strip=document.createElement('div');
+  strip.className='season-ribbon';
+  strip.innerHTML='<span aria-hidden="true">✧</span><span><strong>Temporada de encuentros especiales</strong> · Posadas, reuniones familiares y celebraciones de inicio de año</span><a href="'+root+'/cotizar/">Consulta tu fecha ↗</a><span aria-hidden="true">✧</span>';
+  header.before(strip);
+ }
+}
 let ctx=null,playing=false,nextPlay=0,seqTimer=null,beat=0;
 const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23,246.94,329.63,392,493.88];
 function tone(freq,at,duration=0.42){
@@ -22,8 +38,21 @@ megaClose?.addEventListener('click',()=>{setMega(false);megaTrigger?.focus({prev
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mega&&!mega.hidden){setMega(false);megaTrigger?.focus({preventScroll:true});}});
 // Dedicated official WhatsApp number: DO NOT put a SIE or personal number here.
 // Fill only when administration supplies the official contact, digits only with country code.
-const officialWhatsApp='';
+const officialWhatsApp='525655081579'; // +52 56 5508 1579 · número exclusivo de Finca Berthina
 const waLink=(message)=>`https://wa.me/${officialWhatsApp}?text=${encodeURIComponent(message||'Hola, quiero cotizar un evento en Finca Berthina.')}`;
+// Always-visible WhatsApp sales channel on every SILO page, with useful no-JS fallback in markup.
+$('.contact-float').forEach(link=>{
+ link.href=waLink('Hola, vi la página de Finca Berthina y quiero información para organizar un evento.');
+ link.target='_blank';link.rel='noopener noreferrer';
+ link.setAttribute('aria-label','Cotizar evento por WhatsApp al 56 5508 1579');
+ link.innerHTML='<span aria-hidden="true">✆</span><span class="contact-float-text">WhatsApp · Cotizar</span>';
+});
+const megaWa=$('.mega-contact a');
+if(megaWa){
+ megaWa.href=waLink('Hola, quiero conocer los espacios y solicitar una cotización en Finca Berthina.');
+ megaWa.target='_blank';megaWa.rel='noopener noreferrer';
+ megaWa.textContent='WhatsApp · 56 5508 1579 ↗';
+}
 $$('[data-whatsapp]').forEach(link=>{
  const msg=link.dataset.whatsapp||'Hola, quiero cotizar un evento en Finca Berthina.';
  if(officialWhatsApp){
