@@ -7,11 +7,11 @@ Sitio web estático, responsivo y organizado con arquitectura SILO real para **F
 - `/` Portada
 - `/espacios/` y páginas individuales de jardín, salón, capilla y cocina
 - `/galeria/` Fotografías reales del inmueble y de eventos
-- `/experiencias/` Tipos de evento y costos históricos **pendientes de aprobación**
+- `/experiencias/` Nueve tipos de experiencia propuestos; sin tarifas públicas hasta aprobación de Gaby y Edgar
 - `/cotizar/` Preparador de mensaje de cotización. **No envía datos a un servidor**.
 - `/disponibilidad/` Calendario consultivo. **NO está sincronizado en tiempo real**.
 - `/visita-3d/` Maqueta tridimensional interactiva y orientativa, con recorridos conectados (3D por Three.js + esquema alternativo cuando no se descarga la librería), no a escala
-- `/contacto/` Canales de contacto: Messenger activo, WhatsApp oficial preparado pero pendiente de número
+- `/contacto/` WhatsApp comercial oficial +52 56 5508 1579, Messenger y enlace telefónico
 - `/ubicacion/` Enlace a indicaciones de Google Maps
 
 ## Publicación en GitHub Pages
@@ -28,7 +28,7 @@ Los archivos optimizados están en `assets/img/`. Son fotos proporcionadas por a
 
 ## Cotización y WhatsApp
 
-El teléfono oficial todavía no está confirmado. `cotizar/` permite preparar y copiar una solicitud o abrir Facebook para enviarla. **No publicamos el número personal de SIE como número oficial de la finca**. Cuando exista el teléfono, se configura **una sola variable** `officialWhatsApp` en `assets/js/site.js` (solo dígitos, con 52 al inicio): los botones y el formulario activarán `wa.me` automáticamente.
+Número oficial configurado el 18 de diciembre de 2026: **+52 56 5508 1579** (`525655081579` en `assets/js/site.js`). La persona encargada está completando el alta de WhatsApp Business. Los botones de WhatsApp, el contacto flotante, el menú y el formulario de cotización abren un mensaje prellenado mediante `wa.me`. No se utiliza el teléfono de SIE. El formulario opera únicamente en el navegador: no almacena ni envía datos automáticamente a ningún servidor.
 
 ## Disponibilidad
 
@@ -47,7 +47,7 @@ Para disponibilidad realmente en tiempo real se debe conectar una base de datos 
 
 ## Precios
 
-Las tarifas del documento antiguo `Presentacion_HDA_BARRERA.pdf` se etiquetan **referenciales, no autorizadas**. Gaby y Edgar deben confirmar cifras, aforos, servicios incluidos, plazos y validez antes de comunicarlas como definitivas.
+Se retiraron de la **página pública** las tarifas históricas del documento `Presentacion_HDA_BARRERA.pdf`. El catálogo ofrece nueve experiencias sin precios cerrados. Gaby y Edgar deben aprobar precios, aforos, servicios incluidos, plazos y validez antes de comunicar un importe definitivo.
 
 ## Operación
 
@@ -58,7 +58,8 @@ Sergio: mantenimiento lunes-sábado 09:00–18:00. Dirección y autorización co
 - Revisión de aforo y permisos aplicables
 - Inventario completo con Sergio, en especial cocina y mobiliario
 - Confirmación de contratos, precios y servicios por dirección
-- WhatsApp de la finca y calendario con backend real
+- Terminar el alta de WhatsApp Business y configurar etiquetas, respuestas rápidas y horario
+- Conectar calendario con backend real y autorización de anticipo
 - Video profesional con permisos de uso de imagen
 - Recorrido 3D fiel tras levantamiento topográfico y fotos 360°
 
@@ -68,4 +69,13 @@ Sergio: mantenimiento lunes-sábado 09:00–18:00. Dirección y autorización co
 - Maqueta 3D no fotogramétrica, con rutas para autos y senderos peatonales alrededor del jardín, capilla, fuente, alberca sin servicio, baños, pasillo, cocina y salón **conectados**.
 - Las dos casas residenciales se representan con material neutro sin datos personales ni botones de reserva.
 - La posición exacta de las zonas se ajustará con dron, medidas y evidencias, sin presentarse como plano arquitectónico.
-- La página `/contacto/` y el botón flotante no usan el número empresarial SIE; el enlace WA directo sigue **sin configurar** hasta recibir el número oficial.
+- La página `/contacto/`, el botón flotante y el formulario usan el WhatsApp oficial `525655081579`; WhatsApp Business requiere finalizar su activación.
+
+## Temporada navideña 2026–2027 y actualización comercial
+
+- **Diseño de temporada:** estilo navideño elegante con verde pino, borgoña y dorado; se activa automáticamente del **1 de diciembre al 6 de enero**, según la hora de Ciudad de México. No sustituye las fotografías originales ni promete adornos físicos que no existen.
+- **Objetivo comercial:** conseguir de 2 a 3 eventos confirmados para diciembre de 2026 y enero de 2027, sujeto a agenda y a la aprobación de dirección. No se anuncian fechas libres sin validación de administración.
+- **SEO:** las páginas incluyen el dato telephone para EventVenue y cache busting de CSS y JS (versión 20261218a).
+- **Fuentes de captación:** ficha de Google, página Facebook, WhatsApp Business y sitio comercial. Revisar la ficha antigua **Finca Barrera** y evitar duplicación con **Finca Berthina** antes de publicidad.
+- **Pendientes operativos:** aprobación de tarifas, inventario con Sergio, aforos/permisos, políticas de contratos, mantenimiento de césped entre eventos, habilitación de pagos/anticipos y calendario privado con roles.
+- **Próximos materiales:** ZIP de nuevas fotos reales y dron para sustituir imágenes y perfeccionar el plano 3D.
