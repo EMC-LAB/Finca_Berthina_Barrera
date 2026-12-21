@@ -191,3 +191,42 @@ body.season-christmas .section-cta{background:linear-gradient(105deg,#1e3f32,#45
  .holiday-feature .btn{width:100%}
  .holiday-actions{display:grid;grid-template-columns:1fr}
 }
+
+/* Finca Berthina 2026-12-21 — gentle pulsing hint on the EXISTING dropdown label only. */
+.brand-trigger .brand-label small{
+ display:inline-flex;align-items:center;gap:.47rem;width:fit-content;max-width:100%;
+ padding:.38rem .75rem;border:1px solid rgba(212,170,100,.62);border-radius:100px;
+ background:rgba(114,77,48,.22);color:#f4d99e!important;
+ font-family:var(--font-ui,'DM Sans',sans-serif);font-weight:700;
+ line-height:1.15;letter-spacing:.025em;cursor:pointer;
+ transition:background .25s ease,border-color .25s ease;
+}
+.brand-trigger[aria-expanded="false"] .brand-label small{animation:menuInvitation 2.65s ease-in-out infinite}
+.brand-trigger .brand-label small span[aria-hidden="true"]{
+ display:inline-block;min-width:.85em;font-size:1.3em;font-weight:800;line-height:.65;
+ animation:menuArrow 1.65s ease-in-out infinite;
+}
+.brand-trigger:hover .brand-label small,.brand-trigger:focus-visible .brand-label small,
+.brand-trigger[aria-expanded="true"] .brand-label small{
+ background:rgba(178,128,55,.22);border-color:#f3d697;color:#fff5d9!important;
+}
+.brand-trigger[aria-expanded="true"] .brand-label small,
+.brand-trigger[aria-expanded="true"] .brand-label small span{animation:none}
+@keyframes menuInvitation{
+ 0%,100%{box-shadow:0 0 0 0 rgba(212,170,100,0),0 0 4px rgba(238,190,98,.16)}
+ 50%{box-shadow:0 0 0 5px rgba(212,170,100,.14),0 0 18px rgba(238,190,98,.45)}
+}
+@keyframes menuArrow{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media(max-width:560px){
+ .brand-trigger .brand-label small{font-size:.65rem;padding:.29rem .49rem;gap:.28rem}
+ .brand-label{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-trigger .brand-label small,.brand-trigger .brand-label small span{animation:none!important}
+}
+/* Preserve original property photography and present the user-provided 20-second night tour. */
+.hero>img{object-position:center 60%}
+.night-tour-frame{position:relative;width:100%;max-width:420px;margin-inline:auto;min-height:330px;display:grid;place-items:center;background:#071d14;overflow:hidden;border-radius:11px}
+.night-tour-frame video{display:block;width:100%;height:auto;max-height:530px;aspect-ratio:478/850;object-fit:contain;background:#071d14}
+.night-tour-label{position:absolute;top:14px;left:14px;border:1px solid #e0bc79;border-radius:24px;padding:8px 13px;background:rgba(9,25,19,.8);color:#f8e5c4;font:600 .74rem/1.25 var(--font-ui,'DM Sans',sans-serif);pointer-events:none;letter-spacing:.02em}
+@media(max-width:750px){.night-tour-frame{min-height:0;max-width:360px}.night-tour-frame video{max-height:485px}}
